@@ -72,13 +72,13 @@ function run_upgrade34_qam16_and_edge()
     pluto_frame_us = ((p.n_pilot_syms + p.n_data_syms) * p.sps / p.fs) * 1e6;
 
     % Measure batched & single-frame MATLAB CPU execution time
-    xDummy = dlarray(zeros(1, p.n_pilot_syms + p.n_data_syms, 6, 1, 'single'), 'SSCB');
+    xDummy = dlarray(zeros(1, p.n_pilot_syms + p.n_data_syms, 7, 1, 'single'), 'SSCB');
     for w = 1:10, predict(net_qpsk, xDummy); end % Warmup
     tStart = tic;
     for r = 1:200, predict(net_qpsk, xDummy); end
     cpu_single_ms = (toc(tStart) / 200) * 1000;
 
-    xBatch64 = dlarray(zeros(1, p.n_pilot_syms + p.n_data_syms, 6, 64, 'single'), 'SSCB');
+    xBatch64 = dlarray(zeros(1, p.n_pilot_syms + p.n_data_syms, 7, 64, 'single'), 'SSCB');
     tStartB = tic;
     for r = 1:50, predict(net_qpsk, xBatch64); end
     cpu_batch_us_per_frame = ((toc(tStartB) / (50 * 64)) * 1e6);
@@ -128,7 +128,7 @@ function [ber_c, ber_d] = eval_deepsic_v2(net, params, snr_dB, beta_val, spd, ma
     k_bps = log2(params.mod_order); nBits = Nd * k_bps;
     halfP = floor(Np / 2); alpha = params.alpha_noma;
     err_c = 0; err_d = 0;
-    X_b = zeros(1, nTot, 6, nFrames, 'single');
+    X_b = zeros(1, nTot, 7, nFrames, 'single');
     B2_t = zeros(nBits, nFrames);
     txOv.beta_ani = beta_val;
     for f = 1:nFrames
@@ -178,7 +178,7 @@ function [net16, stats] = train_deepsic_qam16(params, numFrames, numEpochs)
     rng(params.seed + 16, 'twister');
     Np = params.n_pilot_syms; Nd = params.n_data_syms; nTot = Np + Nd;
     k_bps = log2(params.mod_order); nBitsUser = Nd * k_bps; halfP = floor(Np / 2); alpha = params.alpha_noma;
-    X_iq = zeros(1, nTot, 6, numFrames, 'single');
+    X_iq = zeros(1, nTot, 7, numFrames, 'single');
     Y_bits = zeros(1, nTot, 2*k_bps, numFrames, 'single');
     for n = 1:numFrames
         b1 = randi([0 1], nBitsUser, 1); b2 = randi([0 1], nBitsUser, 1);

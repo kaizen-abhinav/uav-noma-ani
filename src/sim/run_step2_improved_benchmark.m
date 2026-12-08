@@ -73,7 +73,7 @@ function [ber_c, ber_d] = eval_regime(net, params, snr_dB, beta_val, spd, max_cf
     k_bps = log2(params.mod_order); nBits = Nd * k_bps;
     halfP = floor(Np / 2);
     err_c = 0; err_d = 0;
-    X_b = zeros(1, nTot, 4, nFrames, 'single');
+    X_b = zeros(1, nTot, 7, nFrames, 'single');
     B2_t = zeros(nBits, nFrames);
     txOv.beta_ani = beta_val;
     for f = 1:nFrames

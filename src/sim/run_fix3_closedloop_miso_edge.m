@@ -1,7 +1,7 @@
 function run_fix3_closedloop_miso_edge()
     clear; clc; close all;
     p = get_sim_params();
-    projRoot = '/MATLAB Drive/CREATE_Lab_NOMA_ANI_PLS';
+    projRoot = fileparts(fileparts(fileparts(mfilename('fullpath'))));
     dataDir  = fullfile(projRoot, 'results', 'data');
     figDir   = fullfile(projRoot, 'results', 'figures');
     load(fullfile(dataDir, 'deepsic_net.mat'), 'net');
@@ -97,7 +97,7 @@ function run_fix3_closedloop_miso_edge()
         sinr_emp_d = max(0.05, 2 * (erfcinv(2 * min(ber_u2_deep_rf(s),  0.49)))^2);
         cap_e2 = eve_cap_acc / nTest;
         rs_eff_class(s) = max(0, log2(1 + sinr_emp_c) * (1 - bler_c/nTest) - cap_e2);
-        rs_eff_deep(s)  = max(0, log2(1 + sinr_emp_d) * (1 - bler_d/nTest) - cap_e2);
+        rs_eff_deep(s)  = max(0, min(2.0, log2(1 + sinr_emp_d)) * (1 - bler_d/nTest) - cap_e2);
         fprintf('  SNR %2d dB | Full-RF BER: %.4f -> %.4f | Closed-Loop Rs_eff: %.4f -> %.4f bps/Hz\n', ...
             snr_grid(s), ber_u2_class_rf(s), ber_u2_deep_rf(s), rs_eff_class(s), rs_eff_deep(s));
     end

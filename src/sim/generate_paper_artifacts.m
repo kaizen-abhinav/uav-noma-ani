@@ -50,7 +50,7 @@ function generate_paper_artifacts()
     set(0, 'DefaultAxesFontName', 'Times New Roman', 'DefaultAxesFontSize', 10);
 
     % Fig 1: Sum Secrecy Rate vs SNR
-    f1 = figure('Units', 'inches', 'Position', [1 1 4.5 3.4], 'Color', 'w');
+    f1 = figure('Units', 'inches', 'Position', [1 1 4.5 3.4], 'Theme', 'light', 'Color', 'w');
     plot(results_step1.snr_dB, results_step1.rs_noma_only, '--ks', 'LineWidth', 1.4, 'MarkerSize', 5); hold on;
     plot(results_step1.snr_dB, results_step1.rs_ideal_ani, '-bo',  'LineWidth', 1.5, 'MarkerSize', 5);
     plot(results_step1.snr_dB, results_step1.rs_imp_ani,   '-r^',  'LineWidth', 1.5, 'MarkerSize', 5);
@@ -60,7 +60,7 @@ function generate_paper_artifacts()
     exportgraphics(f1, fullfile(figDir, 'Fig1_SecrecyRate_vs_SNR.pdf'), 'ContentType', 'vector');
 
     % Fig 2: Joint Impact of Imperfect SIC (xi) and CSI Error (sigma_e)
-    f2 = figure('Units', 'inches', 'Position', [1 1 4.5 3.4], 'Color', 'w');
+    f2 = figure('Units', 'inches', 'Position', [1 1 4.5 3.4], 'Theme', 'light', 'Color', 'w');
     markers = {'-o', '-s', '-^', '-d', '-v'};
     for s_i = 1:numel(results_step1.sigma_e_grid)
         plot(results_step1.xi_grid, results_step1.rs_xi_matrix(s_i, :), markers{s_i}, 'LineWidth', 1.4, 'MarkerSize', 5, ...
@@ -72,7 +72,7 @@ function generate_paper_artifacts()
     exportgraphics(f2, fullfile(figDir, 'Fig2_Imperfect_SIC_CSI.pdf'), 'ContentType', 'vector');
 
     % Fig 3: Dual-Regime Baseband BER (Classical SIC vs Deep-SIC CNN)
-    f3 = figure('Units', 'inches', 'Position', [1 1 4.5 3.4], 'Color', 'w');
+    f3 = figure('Units', 'inches', 'Position', [1 1 4.5 3.4], 'Theme', 'light', 'Color', 'w');
     semilogy(results_improved.snr_grid, results_improved.ber_u2_class_05, '-rs', 'LineWidth', 1.5, 'MarkerSize', 5); hold on;
     semilogy(results_improved.snr_grid, results_improved.ber_u2_deep_05,  '-bo', 'LineWidth', 1.6, 'MarkerSize', 5);
     semilogy(results_improved.snr_grid, results_improved.ber_u2_class_20, '--r^', 'LineWidth', 1.3, 'MarkerSize', 5);
@@ -84,17 +84,17 @@ function generate_paper_artifacts()
     exportgraphics(f3, fullfile(figDir, 'Fig3_DeepSIC_vs_Classical_BER.pdf'), 'ContentType', 'vector');
 
     % Fig 4: Doppler Resilience Across UAV Velocity (0 to 30 m/s)
-    f4 = figure('Units', 'inches', 'Position', [1 1 4.5 3.4], 'Color', 'w');
+    f4 = figure('Units', 'inches', 'Position', [1 1 4.5 3.4], 'Theme', 'light', 'Color', 'w');
     plot(results_step2.spd_grid, results_step2.ber_u2_spd_class, '-rs', 'LineWidth', 1.5, 'MarkerSize', 5); hold on;
     plot(results_step2.spd_grid, results_step2.ber_u2_spd_deep,  '-bo', 'LineWidth', 1.6, 'MarkerSize', 5);
     grid on; xlabel('UAV Velocity v (m/s)'); ylabel('Strong User (U2) BER (20 dB SNR)');
-    ylim([0.24 0.37]);
+    ylim auto;
     legend('Classical Analytical SIC', 'Proposed Deep-SIC CNN', 'Location', 'northwest');
     exportgraphics(f4, fullfile(figDir, 'Fig4_Doppler_Velocity_Resilience.png'), 'Resolution', 300);
     exportgraphics(f4, fullfile(figDir, 'Fig4_Doppler_Velocity_Resilience.pdf'), 'ContentType', 'vector');
 
     % Fig 5: Near-Eve Optimal ANI Power Splitting & Spatial Secrecy Map
-    f5 = figure('Units', 'inches', 'Position', [1 1 8.8 3.4], 'Color', 'w');
+    f5 = figure('Units', 'inches', 'Position', [1 1 8.8 3.4], 'Theme', 'light', 'Color', 'w');
     subplot(1, 2, 1);
     plot(beta_grid, rs_threat_ideal, '-bo', 'LineWidth', 1.5, 'MarkerSize', 4); hold on;
     plot(beta_grid, rs_threat_imp,   '-rs', 'LineWidth', 1.5, 'MarkerSize', 4);

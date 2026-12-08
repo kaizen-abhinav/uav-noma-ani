@@ -29,7 +29,7 @@ ber_u2_deep  = zeros(1, nSnr);
 fprintf('Running Sweep 1: Baseband I/Q BER vs. SNR (%d frames/point)...\n', nTestFrames);
 for s = 1:nSnr
     err_u1_c = 0; err_u2_c = 0; err_u1_d = 0; err_u2_d = 0;
-    X_batch = zeros(1, nTotalSyms, 4, nTestFrames, 'single');
+    X_batch = zeros(1, nTotalSyms, 7, nTestFrames, 'single');
     B1_true = zeros(nBitsUser, nTestFrames);
     B2_true = zeros(nBitsUser, nTestFrames);
 
@@ -97,7 +97,7 @@ ber_u2_spd_deep  = zeros(1, nSpd);
 fprintf('\nRunning Sweep 2: Baseband I/Q BER vs. UAV Speed (%d frames/point)...\n', nTestFrames);
 for v = 1:nSpd
     err_u2_c = 0; err_u2_d = 0;
-    X_batch = zeros(1, nTotalSyms, 4, nTestFrames, 'single');
+    X_batch = zeros(1, nTotalSyms, 7, nTestFrames, 'single');
     B2_true = zeros(nBitsUser, nTestFrames);
 
     for f = 1:nTestFrames
