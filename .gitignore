@@ -1,6 +1,10 @@
 *.asv
 *.m~
+*.log
 *~
 .DS_Store
 results/data/step*.mat
 *.onnx
+__pycache__/
+*.pyc
+SHA256SUMS.txt

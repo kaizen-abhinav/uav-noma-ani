@@ -1,0 +1,80 @@
+name: CI Integrity Gate
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+
+concurrency:
+  group: integrity-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  integrity-gate:
+    name: Repo & Scientific Integrity Gate
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install SciPy for MAT inspection
+        run: pip install --no-cache-dir scipy
+
+      - name: Run hygiene, oracle-leak, MAT, figure parity, and doc checks
+        run: python .github/scripts/verify_repo_integrity.py
+
+      - name: PR Scope & Checkpoint Freshness Policy Check
+        if: github.event_name == 'pull_request'
+        env:
+          BASE_REF: ${{ github.base_ref }}
+          PR_LABELS: ${{ toJson(github.event.pull_request.labels.*.name) }}
+        run: |
+          python - <<'PY'
+          import json, os, subprocess, sys
+
+          labels = set(json.loads(os.environ.get("PR_LABELS", "[]")))
+          if "skip-retrain-check" in labels:
+              print("[SKIP] PR carries 'skip-retrain-check' label (pure refactor invariance verified).")
+              sys.exit(0)
+
+          base = os.environ["BASE_REF"]
+          diff_out = subprocess.check_output(
+              ["git", "diff", "--name-only", f"origin/{base}...HEAD"], text=True
+          )
+          changed = [ln.strip() for ln in diff_out.splitlines() if ln.strip()]
+
+          code_triggers = [
+              f for f in changed
+              if f.endswith(".m") and (
+                  f.startswith("config/")
+                  or f.startswith("src/channel/")
+                  or f.startswith("src/phy/")
+                  or f.startswith("src/ml/")
+              )
+          ]
+          if not code_triggers:
+              print("[PASS] No config/channel/phy/ml .m files modified; checkpoint retrain check not triggered.")
+              sys.exit(0)
+
+          required_mats = {
+              "results/data/deepsic_net.mat",
+              "results/data/deepsic_net_16qam.mat",
+              "results/data/unified_paper_results.mat",
+          }
+          missing = sorted(required_mats - set(changed))
+          if missing:
+              print("[FAIL] Signal/channel/feature .m files changed in PR:", code_triggers, file=sys.stderr)
+              print("[FAIL] Must also regenerate & commit:", missing, file=sys.stderr)
+              print("       (Or add 'skip-retrain-check' label if numerical invariance is 0.00e+00.)", file=sys.stderr)
+              sys.exit(1)
+
+          print("[PASS] Modified signal/ML code paired with updated checkpoints and unified_paper_results.mat.")
+          PY

@@ -1,0 +1,39 @@
+name: Release Artifacts Checksums
+
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+jobs:
+  verify-and-release:
+    name: Verify Release & Publish SHA256 Checksums
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout tagged commit
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install SciPy for MAT inspection
+        run: pip install --no-cache-dir scipy
+
+      - name: Verify repository and artifact integrity
+        run: python .github/scripts/verify_repo_integrity.py
+
+      - name: Generate SHA256SUMS.txt
+        run: |
+          sha256sum results/data/*.mat results/figures/*.png results/figures/*.pdf > SHA256SUMS.txt
+          cat SHA256SUMS.txt
+
+      - name: Attach SHA256SUMS.txt to GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          files: SHA256SUMS.txt
+          generate_release_notes: true

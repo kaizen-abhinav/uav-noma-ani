@@ -1,0 +1,6 @@
+# Required repository owner review for core scientific, simulation, test, result, and CI files
+/config/   @kaizen-abhinav
+/src/      @kaizen-abhinav
+/tests/    @kaizen-abhinav
+/results/  @kaizen-abhinav
+/.github/  @kaizen-abhinav
