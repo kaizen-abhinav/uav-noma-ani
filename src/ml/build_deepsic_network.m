@@ -1,10 +1,7 @@
 function net = build_deepsic_network(nSyms, nInCh, bitsPerSym)
-if isstruct(nSyms)
-    p_in = nSyms;
-    nSyms = p_in.nSyms;
-    if nargin < 2 || isempty(nInCh), nInCh = 7; end
-    if nargin < 3 || isempty(bitsPerSym), bitsPerSym = 2; end
-end
+% BUILD_DEEPSIC_NETWORK Two-stage cascaded Dilated 1D-ResNet + SE Attention
+% Deep-SIC architecture.
+
     if nargin < 1, nSyms = 160; end
     if nargin < 2, nInCh = 7; end
     if nargin < 3, bitsPerSym = 2; end
