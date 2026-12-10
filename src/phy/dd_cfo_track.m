@@ -17,7 +17,9 @@ function [eq_dd, df_res_hz, sig_pil_dd, var_phi_cfo] = dd_cfo_track(eq_all, pilo
     [I, J] = ndgrid(1:M_ord, 1:M_ord);
     c_joint = g1 * c_u(I(:)) + g2 * c_u(J(:));
 
-    sig_pil = max(mean(abs(eq_all(3:Np-1) - pilots(3:Np-1)).^2) * (29 / 25), 1e-3);
+    Mp = Np - 3;
+    dof_scale = Mp / max(Mp - 4, 1);
+    sig_pil = max(mean(abs(eq_all(3:Np-1) - pilots(3:Np-1)).^2) * dof_scale, 1e-3);
 
     for pass = 1:3
         yd = eq_curr(Np+1:end);
@@ -33,7 +35,7 @@ function [eq_dd, df_res_hz, sig_pil_dd, var_phi_cfo] = dd_cfo_track(eq_all, pilo
             dfs = linspace(-400, 400, 65);
         else
             % Exact M^2 joint posterior soft expectation (zero hard-slice U2 bias)
-            sig_j = max(mean(abs(eq_curr(3:Np-1) - pilots(3:Np-1)).^2) * (29 / 25), 1e-3);
+            sig_j = max(mean(abs(eq_curr(3:Np-1) - pilots(3:Np-1)).^2) * dof_scale, 1e-3);
             d2_j = abs(yd - c_joint.').^2; % [Nd x M^2]
             ll_j = -d2_j / sig_j;
             ll_j = ll_j - max(ll_j, [], 2);
@@ -56,7 +58,6 @@ function [eq_dd, df_res_hz, sig_pil_dd, var_phi_cfo] = dd_cfo_track(eq_all, pilo
     end
 
     eq_dd = eq_curr;
-    Mp = Np - 3;
     sig_pil_dd = max(mean(abs(eq_dd(3:Np-1) - pilots(3:Np-1)).^2) * (Mp / max(Mp - 3, 1)), 1e-4);
 
     % Residual CFO Fisher variance + empirical two-half LTV gain/phase drift across payload
