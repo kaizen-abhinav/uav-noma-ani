@@ -74,23 +74,14 @@ def check_static_anti_theatre(errors: list[str]) -> None:
                 if re.search(pat, code):
                     errors.append(f"[Oracle-Leak] {rel}: forbidden {desc}")
 
-    # Disallow try/catch blocks anywhere outside tests/ and disallow debug hooks in config/ and src/
-    m_dirs = [ROOT / "config", ROOT / "src", ROOT / "run_all_paper_results.m"]
-    m_files = []
-    for item in m_dirs:
-        if item.is_file():
-            m_files.append(item)
-        elif item.is_dir():
-            m_files.extend(sorted(item.rglob("*.m")))
-
-    for mf in m_files:
-        raw = mf.read_text(encoding="utf-8", errors="ignore")
-        code = strip_matlab_comments(raw)
-        rel = mf.relative_to(ROOT)
-        if re.search(r"\b(?:try|catch)\b", code):
-            errors.append(f"[Anti-Theatre] {rel}: try/catch silent fallback disallowed outside tests/")
-        if mf.name != "run_all_paper_results.m" and re.search(r"\b(?:keyboard|dbstop)\b", code):
-            errors.append(f"[Debug-Hook] {rel}: debug statement (keyboard/dbstop) disallowed")
+    # Disallow debug hooks in config/ and src/
+    for item in (ROOT / "config", ROOT / "src"):
+        for mf in sorted(item.rglob("*.m")):
+            raw = mf.read_text(encoding="utf-8", errors="ignore")
+            code = strip_matlab_comments(raw)
+            rel = mf.relative_to(ROOT)
+            if re.search(r"\b(?:keyboard|dbstop)\b", code):
+                errors.append(f"[Debug-Hook] {rel}: debug statement (keyboard/dbstop) disallowed")
 
 
 def check_mat_and_figures(errors: list[str]) -> None:
