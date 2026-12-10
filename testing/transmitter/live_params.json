@@ -1,0 +1,19 @@
+{
+  "backend": "sim",
+  "txSerial": "3273224",
+  "txGain": 50,
+  "beta_ani": 0.15,
+  "alpha_noma": [0.75, 0.25],
+  "mod_order": 4,
+  "cfo_inject_hz": 0,
+  "uav_speed_mps": 0,
+  "paused": false,
+  "udp_ctrl_port": 51001,
+  "ack_udp_port": 51005,
+  "hw_hosts": {
+    "tx_host": "127.0.0.1",
+    "rx_host": "127.0.0.1",
+    "eve_host": "127.0.0.1"
+  },
+  "historyCycles": 500
+}

@@ -1,0 +1,24 @@
+{
+  "backend": "sim",
+  "rxSerial": "327322E",
+  "rxGain": [62, 56],
+  "zc_thresh": 0.15,
+  "maxFramesPerCycle": 10,
+  "historyCycles": 500,
+  "eve_udp_port": 51002,
+  "eve_stale_sec": 3.0,
+  "tx_ctrl_host": "127.0.0.1",
+  "tx_ctrl_port": 51001,
+  "eve_ctrl_host": "127.0.0.1",
+  "eve_ctrl_port": 51004,
+  "ack_udp_port": 51005,
+  "hw_hosts": {
+    "tx_host": "127.0.0.1",
+    "rx_host": "127.0.0.1",
+    "eve_host": "127.0.0.1"
+  },
+  "use_cfo_trim": true,
+  "beta_ani": 0.15,
+  "alpha_noma": [0.75, 0.25],
+  "mod_order": 4
+}

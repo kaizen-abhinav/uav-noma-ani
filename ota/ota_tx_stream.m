@@ -2,7 +2,7 @@ function txStats = ota_tx_stream(maxBursts, cfgOverrides)
 % OTA_TX_STREAM Generate 50 deterministic NOMA-ANI frames (rng(9001,'twister')),
 % scale peaks within [-0.95, 0.95], append guardLen = 128 zeros, save
 % ota/ota_tx_groundtruth.mat, and stream cyclically over comm.SDRuTransmitter
-% (EnableBurstMode = true, NumFramesInBurst = 10) with an onCleanup release guard.
+% (EnableBurstMode = false, NumFramesInBurst = 10) with an onCleanup release guard.
 
     if nargin < 1 || isempty(maxBursts), maxBursts = Inf; end
     if nargin < 2, cfgOverrides = struct(); end
@@ -64,8 +64,8 @@ function txStats = ota_tx_stream(maxBursts, cfgOverrides)
         'MasterClockRate',       cfg.masterClockRate, ...
         'InterpolationFactor',   cfg.interpDecimFactor, ...
         'Gain',                  cfg.txGain, ...
-        'EnableBurstMode',       true, ...
-        'NumFramesInBurst',      cfg.txNumFramesInBurst);
+        'EnableBurstMode',       false);
+%         'NumFramesInBurst',      cfg.txNumFramesInBurst);
     cleanupGuard = onCleanup(@() safe_release(tx)); %#ok<NASGU>
 
     txFullCycle = txFrameMat(:);

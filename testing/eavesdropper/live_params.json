@@ -1,0 +1,25 @@
+{
+  "backend": "sim",
+  "mode": "eve",
+  "gain": 50,
+  "use_cfo_trim": true,
+  "pluto_cfo_trim_hz": 0,
+  "max_frames_per_cycle": 10,
+  "jammer_ref_gain_db": -15,
+  "jammer_type": "barrage",
+  "jsr_db": 0,
+  "rx_udp_host": "127.0.0.1",
+  "rx_udp_port": 51002,
+  "udp_ctrl_port": 51004,
+  "ack_udp_port": 51005,
+  "hw_hosts": {
+    "tx_host": "127.0.0.1",
+    "rx_host": "127.0.0.1",
+    "eve_host": "127.0.0.1"
+  },
+  "pluto_id": "usb:0",
+  "historyCycles": 500,
+  "beta_ani": 0.15,
+  "alpha_noma": [0.75, 0.25],
+  "mod_order": 4
+}
