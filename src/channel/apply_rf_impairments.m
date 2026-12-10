@@ -123,7 +123,7 @@ function [rxU1, rxU2, rxEve, chState] = apply_rf_impairments(txWaveform, params,
     rxU1 = single(rx1_raw);
     rxU2 = single(rx2_raw);
 
-    if (nargout == 3) || get_field_or(overrides, 'synth_eve_wav', false)
+    if get_field_or(overrides, 'synth_eve_wav', nargout >= 3)
         if enable_rf
             ye_mp = apply_ltv_3tap(tx_delayed, he_taps_1);
         else

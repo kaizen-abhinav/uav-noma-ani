@@ -230,6 +230,11 @@ function run_all_tests()
         assert(abs(m_esn - (20.0 + u1_rel_dB)) <= 0.5, sprintf('Test 9 Failed: %d-QAM Es/N0 %.2f.', m_t, m_esn));
         pa_str = [pa_str, sprintf('%dQ[EVM=%.2fdB,Clip=%.3f%%,Es=%.2fdB] ', m_t, m_evm, 100*m_clp, m_esn)]; %#ok<AGROW>
     end
+    % Issue #2 regression: 4-output calls without synth_eve_wav=false must populate rxEve
+    [r1_reg, ~, rE_reg, ~] = apply_rf_impairments(txP, params, struct('snr_dB', 20, 'enable_rf', true, 'async_frame', false));
+    assert(~isempty(rE_reg) && numel(rE_reg) == numel(r1_reg), 'Test 9 Failed: 4-output apply_rf_impairments returned empty rxEve.');
+    [~, ~, rE_skip, ~] = apply_rf_impairments(txP, params, struct('snr_dB', 20, 'enable_rf', true, 'async_frame', false, 'synth_eve_wav', false));
+    assert(isempty(rE_skip), 'Test 9 Failed: explicit synth_eve_wav=false must return empty rxEve.');
     fprintf('[PASS] Test 9: Active PA & Es/N0: %s\n', strtrim(pa_str));
 
     %% Test 10: Blind Sync Timing, Receiver Hierarchy & GMI >= BSC_MI (QPSK & 16-QAM)
