@@ -8,3 +8,6 @@ results/data/step*.mat
 __pycache__/
 *.pyc
 SHA256SUMS.txt
+ota/*.mat
+ota_tx_groundtruth.mat
+ota_rx_capture.mat
