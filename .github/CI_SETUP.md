@@ -11,9 +11,9 @@ Because `kaizen-abhinav/uav-noma-ani` is a **public repository**, MathWorks' hos
 - `Statistics_and_Machine_Learning_Toolbox`
 - `Parallel_Computing_Toolbox`
 
-## Verified Live CI Status & GPU-vs-CPU Note (`v3.0`)
-- **`CI Integrity Gate` (`Repo & Scientific Integrity Gate`):** Passing on `ubuntu-latest` and enforced as a required branch-protection status check on `main`.
-- **`MATLAB Integrity Tests` (`MATLAB Integrity Test Suite`):** Passes **Tests 1–10** and all Test 11 mathematical/GMI/freshness checks on `ubuntu-latest` CPU, and fails only at `tests/run_all_tests.m:350` (`abs(v - stored) < 1e-6`) because NVIDIA CUDA cuDNN (RTX 4050) vs. CPU oneDNN float32 accumulation differs by `7.63e-6` (`2 / 262,144` bits, 4-QAM) and `1.91e-5` (`10 / 524,288` bits, 16-QAM). Issue #5 tracks relaxing CPU validation parity tolerance (`~canUseGPU() -> 1e-4`) for `v3.1`, after which `MATLAB Integrity Test Suite` can be added as a required merge check on CPU runners too (on GPU it passes with `0.00e+00`).
+## Active CI Workflows (`v3.1`)
+- **`CI Integrity Gate` (`Repo & Scientific Integrity Gate`):** Fast Python check verifying repo hygiene (no temp/legacy files), zero oracle TX leaks in `src/phy/` and `src/ml/`, canonical `.mat` + `Fig1`–`Fig8` PNG/PDF presence, and valid markdown links. Required on `main` (`strict: false`).
+- **`MATLAB Integrity Tests` (`MATLAB Integrity Test Suite`):** Executes essential tests (`Tests 1–11`) in `tests/run_all_tests.m` natively on `ubuntu-latest` CPU (with `1e-4` CPU/GPU float32 parity tolerance).
 
 ## Switching to Private Repository or Self-Hosted GPU Runner (Optional)
 1. **If converted to private:** Add an encrypted repository secret `MLM_LICENSE_TOKEN` (`Settings -> Secrets and variables -> Actions`) obtained from a valid MATLAB Batch Licensing Token, and pass `token: ${{ secrets.MLM_LICENSE_TOKEN }}` to `matlab-actions/setup-matlab@v2`.

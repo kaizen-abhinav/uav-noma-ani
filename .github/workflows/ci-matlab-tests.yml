@@ -18,11 +18,6 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
-        with:
-          fetch-depth: 0
-
-      - name: Restore causal git commit timestamps for Test 11 freshness check
-        run: python3 .github/scripts/restore_git_mtimes.py
 
       - name: Set up MATLAB & required toolboxes
         uses: matlab-actions/setup-matlab@v2
@@ -35,7 +30,7 @@ jobs:
             Statistics_and_Machine_Learning_Toolbox
             Parallel_Computing_Toolbox
 
-      - name: Run 11-test mathematical, DSP, ML, and cross-figure integrity suite
+      - name: Run essential MATLAB integrity test suite
         uses: matlab-actions/run-command@v2
         with:
           command: addpath(genpath(pwd)); run_all_tests();
