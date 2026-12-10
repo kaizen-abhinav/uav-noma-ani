@@ -141,7 +141,7 @@ def check_mat_and_figures(errors: list[str]) -> None:
         "Fig4_Doppler_Velocity_Resilience",
         "Fig5_AdaptiveANI_and_SpatialMap",
         "Fig6_Interior_Optimal_ANI",
-        "Fig7_QPSK_vs_16QAM_DeepSIC",
+        "Fig7_16QAM_DeepSIC_Scaling",
         "Fig8_ClosedLoop_Effective_Secrecy",
     ]
     fig_dir = ROOT / "results" / "figures"
