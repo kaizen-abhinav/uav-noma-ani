@@ -432,7 +432,7 @@ function export_all_figures(R, p, figDir)
     plot(R.fig5.beta_grid, R.fig5.rs_pred,  'g-s',  'LineWidth', 2.0, 'DisplayName', sprintf('Imperfect CSI + Wiener (\\beta^*=%.2f)', R.fig5.opt_beta_pred));
     plot(R.fig5.beta_grid, R.fig5.rs_raw,   'r--^', 'LineWidth', 1.7, 'DisplayName', sprintf('Imperfect CSI Raw Aging (\\beta^*=%.2f)', R.fig5.opt_beta_raw));
     xline(R.fig5.opt_beta_pred, ':k', 'LineWidth', 1.3, 'HandleVisibility', 'off');
-    ylim([0 6.8]);
+    ylim([0 7.2]);
     xlabel('ANI Power Fraction (\beta)'); ylabel('Sum Secrecy Rate R_s (bps/Hz)');
     title('(a) Near-Eve SIC Threat: MISO (N_t=4) Adaptive ANI'); legend('Location', 'northwest');
     subplot(1, 2, 2);
@@ -479,7 +479,7 @@ function export_all_figures(R, p, figDir)
     plot(R.fig7.snr_g, R.fig7.gmi_sum_deep,  'g-s',  'LineWidth', 2.2, 'DisplayName', 'Native 16-QAM Deep-SIC');
     xlabel('Transmit SNR (dB)'); ylabel('Uncalibrated s=1 Sum GMI (bps/Hz)');
     title('(b) Native 16-QAM Sum BICM-GMI (U1 + U2)'); legend('Location', 'northwest');
-    save_pair(f7, figDir, 'Fig7_QPSK_vs_16QAM_DeepSIC');
+    save_pair(f7, figDir, 'Fig7_16QAM_DeepSIC_Scaling');
 
     % Fig 8: Closed-Loop QPSK Empirical GMI (U1 & U2) & Net Secrecy Rate Rs_eff
     f8 = figure('Theme', 'light', 'Color', 'w', 'Position', [80 80 1080 430]);
